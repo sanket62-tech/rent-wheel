@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/routes/app_routes.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -12,12 +13,11 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     super.initState();
-    // Simulate a delay before navigating to home (once implemented)
-    // Future.delayed(const Duration(seconds: 3), () {
-    //   if (mounted) {
-    //     // Navigator.pushReplacementNamed(context, AppRoutes.home);
-    //   }
-    // });
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) {
+        Navigator.pushReplacementNamed(context, AppRoutes.home);
+      }
+    });
   }
 
   @override

@@ -18,7 +18,7 @@ class DBHelper {
 
     return openDatabase(
       path,
-      version: 2,
+      version: 3,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE customer (
@@ -33,6 +33,7 @@ class DBHelper {
             value TEXT NOT NULL
           )
         ''');
+        await _createBookingsTable(db);
       },
       onUpgrade: (db, oldVersion, newVersion) async {
         if (oldVersion < 2) {
@@ -43,8 +44,28 @@ class DBHelper {
             )
           ''');
         }
+        if (oldVersion < 3) {
+          await _createBookingsTable(db);
+        }
       },
     );
+  }
+
+  Future<void> _createBookingsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS bookings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        first_name TEXT,
+        last_name TEXT,
+        wheels TEXT,
+        vehicle_type_name TEXT,
+        vehicle_name TEXT,
+        vehicle_image TEXT,
+        start_date TEXT,
+        end_date TEXT,
+        created_at TEXT
+      )
+    ''');
   }
 
   Future<void> saveCustomerName(String firstName, String lastName) async {
@@ -66,6 +87,11 @@ class DBHelper {
     };
   }
 
+  Future<void> clearCustomerName() async {
+    final db = await database;
+    await db.delete('customer');
+  }
+
   Future<void> saveDraftValue(String key, String value) async {
     final db = await database;
     await db.insert(
@@ -80,5 +106,27 @@ class DBHelper {
     final result = await db.query('booking_draft', where: 'key = ?', whereArgs: [key]);
     if (result.isEmpty) return null;
     return result.first['value'] as String;
+  }
+
+  Future<void> clearDraft() async {
+    final db = await database;
+    await db.delete('booking_draft');
+  }
+
+  Future<int> insertBooking(Map<String, Object?> booking) async {
+    final db = await database;
+    return db.insert('bookings', booking);
+  }
+
+  Future<Map<String, Object?>?> getBookingById(int id) async {
+    final db = await database;
+    final result = await db.query('bookings', where: 'id = ?', whereArgs: [id]);
+    if (result.isEmpty) return null;
+    return result.first;
+  }
+
+  Future<List<Map<String, Object?>>> getAllBookings() async {
+    final db = await database;
+    return db.query('bookings', orderBy: 'id DESC');
   }
 }

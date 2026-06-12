@@ -169,7 +169,11 @@ class _WheelsView extends StatelessWidget {
                     final cubit = context.read<WheelsCubit>();
                     final ok = await cubit.saveAndProceed();
                     if (ok && context.mounted) {
-                      Navigator.pushNamed(context, AppRoutes.vehicleType);
+                      Navigator.pushNamed(
+                        context,
+                        AppRoutes.vehicleType,
+                        arguments: cubit.state.selected,
+                      );
                     }
                   },
                   child: const Text(

@@ -47,7 +47,7 @@ class _SplashPageState extends State<SplashPage> {
               left: -50,
               child: _buildCircle(250, Colors.white.withOpacity(0.1)),
             ),
-            
+
             // Content
             Center(
               child: Column(
@@ -101,7 +101,7 @@ class _SplashPageState extends State<SplashPage> {
                 ],
               ),
             ),
-            
+
             // Bottom Loading Indicator (Optional, but looks good)
             Positioned(
               bottom: 50,

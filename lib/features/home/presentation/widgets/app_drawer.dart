@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -22,10 +23,17 @@ class AppDrawer extends StatelessWidget {
                       color: Colors.white,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.directions_car_filled,
-                      color: AppColors.primary,
-                      size: 28,
+                    child: SizedBox(
+                      width: 28,
+                      height: 28,
+                      child: SvgPicture.asset(
+                        'assets/img/logo.svg',
+                        placeholderBuilder: (_) => const Icon(
+                          Icons.directions_car_filled,
+                          color: AppColors.primary,
+                          size: 28,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -33,7 +41,7 @@ class AppDrawer extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'VehicleRent',
+                        'Rent Wheel',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 18,

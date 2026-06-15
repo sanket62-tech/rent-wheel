@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F2027" />
+      <stop offset="100%" stop-color="#1F3A5F" />
+    </linearGradient>
+    
+    <linearGradient id="wheelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F3A5F" />
+      <stop offset="50%" stop-color="#2C5364" />
+      <stop offset="100%" stop-color="#00A8E8" />
+    </linearGradient>
+    
+    <linearGradient id="electricCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D2FF" />
+      <stop offset="100%" stop-color="#00A8E8" />
+    </linearGradient>
+    
+    <filter id="smoothShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+
+  <g transform="translate(0, -10)">
+    
+    <g transform="translate(166, 90)" filter="url(#smoothShadow)">
+      <path d="M90,15 C139,15 172,48 172,95 C172,150 90,200 90,200 C90,200 8,150 8,95 C8,48 41,15 90,15 Z" 
+            fill="none" 
+            stroke="url(#electricCyan)" 
+            stroke-width="16" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"/>
+      
+      <circle cx="90" cy="92" r="42" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="12 6" opacity="0.8" />
+      <circle cx="90" cy="92" r="26" fill="none" stroke="url(#wheelGrad)" stroke-width="6" />
+      
+      <line x1="90" y1="56" x2="90" y2="28" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+      <line x1="58" y1="92" x2="30" y2="92" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+      <line x1="122" y1="92" x2="150" y2="92" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+      
+      <circle cx="90" cy="92" r="8" fill="url(#electricCyan)" />
+    </g>
+
+    <text x="256" y="375" 
+          text-anchor="middle"
+          font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+          font-size="52" 
+          font-weight="900" 
+          fill="#FFFFFF" 
+          letter-spacing="1">RENT <tspan fill="#00D2FF">WHEEL</tspan></text>
+          
+    <text x="256" y="415" 
+          text-anchor="middle"
+          font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" 
+          font-size="16" 
+          font-weight="700" 
+          fill="#00A8E8" 
+          letter-spacing="7">ALL VEHICLE RENTAL</text>
+  </g>
+</svg>
